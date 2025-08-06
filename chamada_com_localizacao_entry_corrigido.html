@@ -1,0 +1,33 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Chamada com Localização</title>
+  <script>
+    function redirecionarComLocalizacao() {
+      if (navigator.geolocation) {
+        navigator.geolocation.getCurrentPosition(function(position) {
+          const lat = position.coords.latitude;
+          const lng = position.coords.longitude;
+
+          // Inserindo localização no campo correto do formulário
+          const url = "https://docs.google.com/forms/d/e/1FAIpQLSeQg0JuLD6aEGXtBqFA4JHdHvRHZ7NVRQTPfTY0nOdCFu1htg/viewform";
+          const formUrl = url + "?usp=pp_url&entry.1301514902=" + encodeURIComponent("Lat: " + lat + ", Lng: " + lng);
+
+          window.location.href = formUrl;
+        }, function(error) {
+          alert("Erro ao obter localização: " + error.message);
+        });
+      } else {
+        alert("Geolocalização não é suportada neste navegador.");
+      }
+    }
+
+    window.onload = redirecionarComLocalizacao;
+  </script>
+</head>
+<body>
+  <h2>Carregando chamada com localização...</h2>
+</body>
+</html>
